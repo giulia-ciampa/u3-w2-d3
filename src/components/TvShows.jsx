@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react"
 import { Container, Row, Col } from "react-bootstrap"
+import { useNavigate } from "react-router-dom"
 
 const TvShows = function () {
   const [strangersMovies, setStrangersMovies] = useState([])
   const [sherlockMovies, setSherlockMovies] = useState([])
+
+  const navigate = useNavigate()
 
   const getStrangerThings = () => {
     fetch("https://www.omdbapi.com/?s=Stranger+Things&apikey=6ba8a037")
@@ -60,7 +63,16 @@ const TvShows = function () {
       <Row className="flex-nowrap overflow-auto no-scrollbar">
         {strangersMovies.map((movie) => {
           return (
-            <Col key={movie.imdbID} lg={2} md={4} xs={6} className="px-2">
+            <Col
+              key={movie.imdbID}
+              lg={2}
+              md={4}
+              xs={6}
+              className="px-2"
+              onClick={() => {
+                navigate(`/MovieDetails/${movie.imdbID}`)
+              }}
+            >
               <img
                 src={movie.Poster}
                 alt={movie.Title}
@@ -74,7 +86,16 @@ const TvShows = function () {
       <Row className="flex-nowrap overflow-auto no-scrollbar">
         {sherlockMovies.map((movie) => {
           return (
-            <Col key={movie.imdbID} lg={2} md={4} xs={6} className="px-2">
+            <Col
+              key={movie.imdbID}
+              lg={2}
+              md={4}
+              xs={6}
+              className="px-2"
+              onClick={() => {
+                navigate(`/MovieDetails/${movie.imdbID}`)
+              }}
+            >
               <img
                 src={movie.Poster}
                 alt={movie.Title}

@@ -5,6 +5,7 @@ import NetflixFooter from "./components/NetflixFooter"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import NetflixHomepage from "./components/NetflixHomepage"
 import TvShows from "./components/TvShows"
+import MovieDetails from "./components/MovieDetails"
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<NetflixHomepage />}></Route>
         <Route path="/tvshows" element={<TvShows />}></Route>
+        <Route path="/MovieDetails/:movieId" element={<MovieDetails />} />
       </Routes>
       <NetflixFooter />
     </BrowserRouter>
